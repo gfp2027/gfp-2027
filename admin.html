@@ -28,16 +28,16 @@
     header p { margin: 6px 0 0; color: #dcebea; }
 
     main {
-      width: min(900px, 92%);
-      margin: 45px auto;
+      width: min(1050px, 94%);
+      margin: 35px auto;
     }
 
     .panel {
       background: white;
-      padding: 30px;
+      padding: 28px;
       border-radius: 16px;
       box-shadow: 0 5px 25px #153b4b12;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
 
     h2 { color: #153b4b; margin-top: 0; }
@@ -61,13 +61,14 @@
       color: white;
       border: 0;
       border-radius: 8px;
-      padding: 13px 20px;
-      font-size: 15px;
+      padding: 12px 18px;
+      font-size: 14px;
       cursor: pointer;
-      margin-top: 20px;
+      margin: 8px 5px 8px 0;
     }
 
     button:hover { background: #153b4b; }
+    button:disabled { opacity: .5; cursor: wait; }
 
     .secondary {
       background: #e8eeee;
@@ -75,7 +76,7 @@
     }
 
     .message {
-      margin-top: 15px;
+      margin-top: 14px;
       line-height: 1.5;
       overflow-wrap: anywhere;
     }
@@ -83,17 +84,19 @@
     .error { color: #b42318; }
     .success { color: #18794e; }
 
+    .hidden { display: none !important; }
+
     .dashboard-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 15px;
-      margin-top: 25px;
+      margin-top: 22px;
     }
 
     .dashboard-card {
       background: #f6f5ef;
       border: 1px solid #e1e6e3;
-      padding: 22px;
+      padding: 20px;
       border-radius: 12px;
     }
 
@@ -102,11 +105,82 @@
       margin-top: 0;
     }
 
-    .hidden { display: none; }
+    .upload-zone {
+      border: 2px dashed #9bb9b8;
+      background: #f5f9f7;
+      border-radius: 12px;
+      padding: 25px;
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .upload-zone input {
+      border: none;
+      background: transparent;
+      max-width: 100%;
+    }
+
+    .abstract-item {
+      border: 1px solid #e1e6e3;
+      border-radius: 12px;
+      padding: 18px;
+      margin-top: 14px;
+      overflow-wrap: anywhere;
+    }
+
+    .abstract-item h3 {
+      margin: 0 0 8px;
+      color: #153b4b;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 5px 9px;
+      border-radius: 20px;
+      background: #fff1d6;
+      color: #805500;
+      font-size: 12px;
+    }
+
+    .status.approved {
+      background: #e0f3e8;
+      color: #18794e;
+    }
+
+    .status.rejected {
+      background: #fce8e6;
+      color: #b42318;
+    }
+
+    .progress {
+      margin-top: 15px;
+      background: #e8eeee;
+      border-radius: 20px;
+      overflow: hidden;
+      height: 9px;
+    }
+
+    .progress div {
+      height: 100%;
+      width: 0;
+      background: #398b8c;
+      transition: width .2s;
+    }
+
+    .extracted-text {
+      max-height: 180px;
+      overflow: auto;
+      background: #f5f6f4;
+      padding: 12px;
+      border-radius: 8px;
+      white-space: pre-wrap;
+      font-size: 13px;
+      margin-top: 12px;
+    }
 
     @media (max-width: 600px) {
-      main { margin: 25px auto; }
-      .panel { padding: 22px; }
+      main { margin: 20px auto; }
+      .panel { padding: 20px; }
     }
   </style>
 </head>
@@ -118,6 +192,7 @@
   </header>
 
   <main>
+    <!-- CONNEXION -->
     <section id="loginPanel" class="panel">
       <h2>Connexion organisateur</h2>
       <p>Connecte-toi avec ton compte organisateur GFP 2027.</p>
@@ -130,14 +205,13 @@
         <input id="password" type="password" required
           autocomplete="current-password">
 
-        <button type="submit" id="loginButton">
-          Se connecter
-        </button>
+        <button type="submit" id="loginButton">Se connecter</button>
       </form>
 
       <div id="loginMessage" class="message" role="status"></div>
     </section>
 
+    <!-- TABLEAU DE BORD -->
     <section id="dashboardPanel" class="panel hidden">
       <h2>Tableau de bord</h2>
       <p id="welcomeMessage"></p>
@@ -146,7 +220,7 @@
         <div class="dashboard-card">
           <h3>Abstracts</h3>
           <p>Importer et gérer les fichiers PDF.</p>
-          <span>Prochainement</span>
+          <button id="showAbstractsButton">Gérer les abstracts</button>
         </div>
 
         <div class="dashboard-card">
@@ -168,12 +242,51 @@
         </div>
       </div>
 
-      <button id="logoutButton" class="secondary">
-        Se déconnecter
+      <button id="logoutButton" class="secondary">Se déconnecter</button>
+    </section>
+
+    <!-- GESTION DES ABSTRACTS -->
+    <section id="abstractsPanel" class="panel hidden">
+      <button id="backButton" class="secondary">← Retour au tableau de bord</button>
+
+      <h2>Gestion des abstracts</h2>
+      <p>
+        Sélectionne plusieurs fichiers PDF pour les importer simultanément.
+        Ils seront enregistrés en attente de validation.
+      </p>
+
+      <div class="upload-zone">
+        <h3>Importer des PDF</h3>
+        <p>Tu peux sélectionner plusieurs fichiers en même temps.</p>
+        <input
+          type="file"
+          id="pdfFiles"
+          accept=".pdf,application/pdf"
+          multiple
+        />
+        <br>
+        <button id="uploadButton">Importer les fichiers sélectionnés</button>
+      </div>
+
+      <div id="uploadMessage" class="message" role="status"></div>
+
+      <div class="progress hidden" id="progressContainer">
+        <div id="progressBar"></div>
+      </div>
+
+      <h2 style="margin-top:35px;">Abstracts enregistrés</h2>
+      <button id="refreshAbstractsButton" class="secondary">
+        Actualiser la liste
       </button>
+
+      <div id="abstractsList">
+        Chargement des abstracts...
+      </div>
     </section>
   </main>
 
+  <!-- Bibliothèques -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/supabase.js"></script>
   <script src="js/admin.js"></script>
