@@ -1,5 +1,5 @@
 
-const client = window.client;
+const client = window.supabaseClient;
 
 const loginPanel = document.getElementById("loginPanel");
 const dashboardPanel = document.getElementById("dashboardPanel");
