@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#153b4b">
+  <title>Administration | GFP 2027</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      background: #f6f5ef;
+      color: #20343c;
+    }
+
+    header {
+      background: #153b4b;
+      color: white;
+      padding: 22px 7%;
+    }
+
+    header h1 { margin: 0; font-size: 23px; }
+    header p { margin: 6px 0 0; color: #dcebea; }
+
+    main {
+      width: min(900px, 92%);
+      margin: 45px auto;
+    }
+
+    .panel {
+      background: white;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 5px 25px #153b4b12;
+      margin-bottom: 20px;
+    }
+
+    h2 { color: #153b4b; margin-top: 0; }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin: 18px 0 7px;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #ccd5d5;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    button {
+      background: #1d5965;
+      color: white;
+      border: 0;
+      border-radius: 8px;
+      padding: 13px 20px;
+      font-size: 15px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+
+    button:hover { background: #153b4b; }
+
+    .secondary {
+      background: #e8eeee;
+      color: #153b4b;
+    }
+
+    .message {
+      margin-top: 15px;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .error { color: #b42318; }
+    .success { color: #18794e; }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 15px;
+      margin-top: 25px;
+    }
+
+    .dashboard-card {
+      background: #f6f5ef;
+      border: 1px solid #e1e6e3;
+      padding: 22px;
+      border-radius: 12px;
+    }
+
+    .dashboard-card h3 {
+      color: #1d5965;
+      margin-top: 0;
+    }
+
+    .hidden { display: none; }
+
+    @media (max-width: 600px) {
+      main { margin: 25px auto; }
+      .panel { padding: 22px; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>GFP 2027</h1>
+    <p>Espace d'administration · Lorient</p>
+  </header>
+
+  <main>
+    <section id="loginPanel" class="panel">
+      <h2>Connexion organisateur</h2>
+      <p>Connecte-toi avec ton compte organisateur GFP 2027.</p>
+
+      <form id="loginForm">
+        <label for="email">Adresse e-mail</label>
+        <input id="email" type="email" required autocomplete="username">
+
+        <label for="password">Mot de passe</label>
+        <input id="password" type="password" required
+          autocomplete="current-password">
+
+        <button type="submit" id="loginButton">
+          Se connecter
+        </button>
+      </form>
+
+      <div id="loginMessage" class="message" role="status"></div>
+    </section>
+
+    <section id="dashboardPanel" class="panel hidden">
+      <h2>Tableau de bord</h2>
+      <p id="welcomeMessage"></p>
+
+      <div class="dashboard-grid">
+        <div class="dashboard-card">
+          <h3>Abstracts</h3>
+          <p>Importer et gérer les fichiers PDF.</p>
+          <span>Prochainement</span>
+        </div>
+
+        <div class="dashboard-card">
+          <h3>Programme</h3>
+          <p>Organiser les présentations et leurs horaires.</p>
+          <span>Prochainement</span>
+        </div>
+
+        <div class="dashboard-card">
+          <h3>Actualités</h3>
+          <p>Publier les informations du congrès.</p>
+          <span>Prochainement</span>
+        </div>
+
+        <div class="dashboard-card">
+          <h3>Activités</h3>
+          <p>Gérer les activités et informations pratiques.</p>
+          <span>Prochainement</span>
+        </div>
+      </div>
+
+      <button id="logoutButton" class="secondary">
+        Se déconnecter
+      </button>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
